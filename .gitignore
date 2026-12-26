@@ -1,0 +1,46 @@
+# --- Python caches / environments ---
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+
+# --- Bundled third-party Python libraries (~365 MB) ---
+MITBIH_QRS/tools/pylibs/
+
+# --- Datasets and generated binary results ---
+MITBIH_QRS/data/
+*.mat
+*.sav
+*.pkl
+*.dat
+*.atr
+*.hea
+
+# --- Office docs, PDFs, images, archives ---
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.svg
+*.zip
+*.7z
+*.gz
+figs/
+imgs/
+
+# --- Other binary artifacts ---
+*.dll
+*.so
+*.a
+*.lib
+*.exe
+*.msi
+
+# --- Temp files ---
+*.log
+Thumbs.db
+desktop.ini

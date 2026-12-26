@@ -1,0 +1,915 @@
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    <p:bg>
+      <p:bgPr>
+        <a:solidFill>
+          <a:srgbClr val="F3F7FB"/>
+        </a:solidFill>
+        <a:effectLst/>
+      </p:bgPr>
+    </p:bg>
+    <p:spTree>
+      <p:nvGrpSpPr>
+        <p:cNvPr id="1" name=""/>
+        <p:cNvGrpSpPr/>
+        <p:nvPr/>
+      </p:nvGrpSpPr>
+      <p:grpSpPr>
+        <a:xfrm>
+          <a:off x="0" y="0"/>
+          <a:ext cx="0" cy="0"/>
+          <a:chOff x="0" y="0"/>
+          <a:chExt cx="0" cy="0"/>
+        </a:xfrm>
+      </p:grpSpPr>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="2" name="decor"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="0" y="0"/>
+            <a:ext cx="137160" cy="8229600"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="087EA4"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+            <a:endParaRPr/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="3" name="header"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="548640" y="73152"/>
+            <a:ext cx="8229600" cy="365760"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="2250"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="1800" b="1">
+                <a:solidFill>
+                  <a:srgbClr val="087EA4"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>MATLAB  /  ECG · QRS DETECTION</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="4" name="header"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="10515600" y="73152"/>
+            <a:ext cx="3566160" cy="365760"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="r">
+              <a:lnSpc>
+                <a:spcPts val="2250"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="1800" b="1">
+                <a:solidFill>
+                  <a:srgbClr val="087EA4"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>华中农业大学</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="5" name="title"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="594360" y="475488"/>
+            <a:ext cx="13350240" cy="566928"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="4000"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="3200" b="1">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>接口、匹配规则与评价指标</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="6" name="decor"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="594360" y="1170432"/>
+            <a:ext cx="13350240" cy="20116"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="087EA4"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+            <a:endParaRPr/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="7" name="footer"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="594360" y="7772400"/>
+            <a:ext cx="11887200" cy="256032"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="1625"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="1300" b="0">
+                <a:solidFill>
+                  <a:srgbClr val="526C80"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>MIT-BIH 综合大作业 · 任务 A</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="8" name="footer"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="13167360" y="7735824"/>
+            <a:ext cx="914400" cy="320040"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="r">
+              <a:lnSpc>
+                <a:spcPts val="2250"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="1800" b="0">
+                <a:solidFill>
+                  <a:srgbClr val="087EA4"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>04</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="9" name="body"/>
+          <p:cNvSpPr/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="640080" y="1353185"/>
+            <a:ext cx="6537960" cy="2406650"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:solidFill>
+            <a:srgbClr val="E5EEF6"/>
+          </a:solidFill>
+          <a:ln>
+            <a:noFill/>
+          </a:ln>
+        </p:spPr>
+        <p:style>
+          <a:lnRef idx="1">
+            <a:schemeClr val="accent1"/>
+          </a:lnRef>
+          <a:fillRef idx="3">
+            <a:schemeClr val="accent1"/>
+          </a:fillRef>
+          <a:effectRef idx="2">
+            <a:schemeClr val="accent1"/>
+          </a:effectRef>
+          <a:fontRef idx="minor">
+            <a:schemeClr val="lt1"/>
+          </a:fontRef>
+        </p:style>
+        <p:txBody>
+          <a:bodyPr rtlCol="0" anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr"/>
+            <a:endParaRPr/>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="10" name="body"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="868680" y="1554480"/>
+            <a:ext cx="6080760" cy="1554480"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="0">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Menlo" panose="020B0609030804020204"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>function [rLocs,debug] = ...</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="0">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Menlo" panose="020B0609030804020204"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>    qrsDetect(ecg,Fs,params)</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="0">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Menlo" panose="020B0609030804020204"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:endParaRPr>
+              <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+            </a:endParaRPr>
+          </a:p>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="0">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Menlo" panose="020B0609030804020204"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>rLocs：R 峰样本位置</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="0">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Menlo" panose="020B0609030804020204"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>debug：滤波、积分、候选峰和阈值</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="11" name="body"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="7543800" y="1371600"/>
+            <a:ext cx="6126480" cy="411480"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3750"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="3000" b="1">
+                <a:solidFill>
+                  <a:srgbClr val="087EA4"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr dirty="0" err="1">
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>一对一匹配</a:t>
+            </a:r>
+            <a:endParaRPr dirty="0">
+              <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="12" name="body"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="7543800" y="1901952"/>
+            <a:ext cx="5852160" cy="502920"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="0">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr dirty="0">
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>• </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr dirty="0" err="1">
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>容差</a:t>
+            </a:r>
+            <a:r>
+              <a:rPr dirty="0">
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>：±150 </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr dirty="0" err="1">
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>ms</a:t>
+            </a:r>
+            <a:endParaRPr dirty="0">
+              <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="13" name="body"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="7543800" y="2487168"/>
+            <a:ext cx="5943600" cy="594360"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="0">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>• 一个检测点只匹配一个参考点</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="14" name="body"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="7543800" y="3127248"/>
+            <a:ext cx="5943600" cy="594360"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="0">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>• 容差内选择时间误差最小配对</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="15" name="body"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="777240" y="3922472"/>
+            <a:ext cx="3657600" cy="411480"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3750"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="3000" b="1">
+                <a:solidFill>
+                  <a:srgbClr val="087EA4"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr dirty="0" err="1">
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>核心指标</a:t>
+            </a:r>
+            <a:endParaRPr dirty="0">
+              <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="16" name="body"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="777240" y="4462908"/>
+            <a:ext cx="5852160" cy="1319785"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="1">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr dirty="0">
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>Se = TP / (TP + FN)</a:t>
+            </a:r>
+          </a:p>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="1">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr dirty="0">
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>PPV = TP / (TP + FP) </a:t>
+            </a:r>
+            <a:endParaRPr lang="en-US" dirty="0">
+              <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+            </a:endParaRPr>
+          </a:p>
+          <a:p>
+            <a:pPr algn="l">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="1">
+                <a:solidFill>
+                  <a:srgbClr val="18334B"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr dirty="0">
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>DER = (FP + FN) / </a:t>
+            </a:r>
+            <a:r>
+              <a:rPr dirty="0" err="1">
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>Nref</a:t>
+            </a:r>
+            <a:endParaRPr dirty="0">
+              <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+            </a:endParaRPr>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+      <p:sp>
+        <p:nvSpPr>
+          <p:cNvPr id="21" name="body"/>
+          <p:cNvSpPr txBox="1"/>
+          <p:nvPr/>
+        </p:nvSpPr>
+        <p:spPr>
+          <a:xfrm>
+            <a:off x="502920" y="6627368"/>
+            <a:ext cx="13167360" cy="530352"/>
+          </a:xfrm>
+          <a:prstGeom prst="rect">
+            <a:avLst/>
+          </a:prstGeom>
+          <a:noFill/>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0">
+            <a:spAutoFit/>
+          </a:bodyPr>
+          <a:lstStyle/>
+          <a:p>
+            <a:pPr algn="ctr">
+              <a:lnSpc>
+                <a:spcPts val="3500"/>
+              </a:lnSpc>
+              <a:spcAft>
+                <a:spcPts val="0"/>
+              </a:spcAft>
+              <a:defRPr sz="2800" b="1">
+                <a:solidFill>
+                  <a:srgbClr val="D97706"/>
+                </a:solidFill>
+                <a:latin typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:defRPr>
+            </a:pPr>
+            <a:r>
+              <a:rPr>
+                <a:ea typeface="Heiti SC" panose="02000000000000000000" charset="-122"/>
+              </a:rPr>
+              <a:t>性能参考：基本 Se/PPV≥95% · 良好≥98% · 优秀约99%且 DER≤1%</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
+      </p:sp>
+    </p:spTree>
+  </p:cSld>
+  <p:clrMapOvr>
+    <a:masterClrMapping/>
+  </p:clrMapOvr>
+</p:sld>

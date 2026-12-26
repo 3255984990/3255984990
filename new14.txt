@@ -1,0 +1,104 @@
+﻿[P0][Normal] 
+[P1][Normal] 机器人实验课程 MATLAB 仿真实验报告
+[P2][Normal] 第一部分（实验一～实验四）
+[P3][Normal] 课程名称：机器人学建模控制与视觉
+[P4][Normal] 姓        名：______林志_______
+[P5][Normal] 学        号：___2023307220813___
+[P6][Normal] 专业班级：_____机器人2302____
+[P7][Normal] 任课教师：______刘世伟_______
+[P8][Normal] 学年学期：2026-27 学年第一学期
+[P9][Normal] 
+[P10][Normal] 实验一  齐次变换
+[P11][Normal] 一、实验目的与要求
+[P12][List Bullet] 掌握用旋转矩阵、平移向量和齐次坐标描述机器人位姿的基本方法。
+[P13][List Bullet] 明确相邻连杆坐标系之间变换的传递规律，学会沿运动链把各连杆变换矩阵依次相乘，从而求出末端位姿。
+[P14][List Bullet] 通过六自由度 Foxbot 等机器人构型界面，观察关节变量变化对机器人姿态及可达空间的影响。
+[P15][Normal] 二、实验原理
+[P16][Normal] 齐次变换的核心是把 3×3 旋转矩阵与三维位置向量合并成一个 4×4 矩阵，其中左上角 3×3 子块表示坐标系的方向，第 4 列表示原点相对参考系的位置，因此姿态与平移可以在同一个矩阵里一并表达。设相邻连杆坐标系间的变换依次为 T01、T12、……、T(n-1)n，只要按运动链顺序把它们连乘，就能得到末端坐标系相对基坐标系的位姿。
+[P17][Normal] T0n = T01 · T12 · … · T(n-1)n
+[P18][Normal] Foxbot 仿真程序先由连杆参数生成各变换矩阵，再把模型网格顶点换算到基坐标系下绘图。关节空间界面通过直接给定关节角驱动模型；工作空间界面则先指定末端目标位姿，再借助逆运动学求出对应的关节变量。另一套 Robotics 界面用旋转矩阵、平移矩阵以及不同关节组合分别演示多种机器人构型。
+[P19][Normal] 三、仿真实验步骤
+[P20][Normal] 1. 打开 P1_kinematic simulation of a 6 dof robot 文件夹，在 MATLAB 命令行输入 ok_fox3d 启动程序。
+[P21][Normal] 2. 查看 Foxbot 的初始位姿、坐标轴方向与半透明可达空间；在 Jointspace 模式下拖动六个关节滑块，记录末端位姿随关节角变化的规律。
+[P22][Normal] 3. 切换到 Workspace 模式，分别改动 x、y、z 三个目标位置，观察逆解结果以及末端轨迹的显示情况。
+[P23][Normal] 4. 打开 P2_Robotics_okok 下的 New folder 文件夹，运行 ok_robotics，确认界面能否正常初始化并进入各构型演示。
+[P24][Normal] 5. 用 MATLAB Code Analyzer 扫描代码，重点检查主函数声明、旧版函数调用以及可能影响后续维护的写法。
+[P25][Normal] 四、实验结果与分析
+[T26] table rows=3 cols=3
+   | 测试模块 || 运行情况 || 观察记录
+   | ok_fox3d.m || 正常 || 六自由度模型、坐标轴与可达空间均绘制成功
+   | ok_robotics.m || 正常 || Robotics 控制界面完成初始化
+[P27][Normal] 
+[P28][Normal] 
+[P29][Normal] 图 1  Foxbot 六自由度机器人初始位姿界面
+[P30][Normal] 实验二  操作臂运动学
+[P31][Normal] 一、实验目的与要求
+[P32][List Bullet] 依据连杆尺寸和给定的关节变量，推导 RA-01 五自由度操作臂的正运动学模型。
+[P33][List Bullet] 弄清 D-H 变换逐段相乘的过程，并计算夹持器中心与手指端点在基坐标系下的坐标。
+[P34][List Bullet] 检验图形界面在给定结构参数下能否正常建模并显示。
+[P35][Normal] 二、实验原理
+[P36][Normal] 正运动学以关节变量作为输入，按机构连接次序依次写出 T01、T12、T23、T34、T45，连乘得到基坐标系到夹持器坐标系的总变换 T05；随后把夹持器中心与手指端点的齐次坐标左乘 T05，即可换算为基坐标系下的三维位置。
+[P37][Normal] T05 = T01 · T12 · T23 · T34 · T45    V0 = T05 · V5
+[P38][Normal] robotArm 界面负责输入机构尺寸、质量和仿真时间等参数，并由建模、动画回调完成操作臂显示。本次实验主要确认界面初始化、参数读取与绘图流程是否完整可靠。
+[P39][Normal] 三、仿真实验步骤
+[P40][Normal] 1. 打开 P1_Forward Kinematics of RA-01 Robotic Arm 文件夹，运行 ok_example。
+[P41][Normal] 2. 取 a=20°、b=30°、c=40°、d=50°、d5=5 作为示例参数，调用 armTransform 进行计算。
+[P42][Normal] 3. 读取并记录夹持器中心 FKcentre 与手指末端 FKfinger 的坐标输出。
+[P43][Normal] 4. 打开 P2_robotArm_ok 文件夹，运行 robotArm，确认 GUIDE 界面能够正常载入。
+[P44][Normal] 5. 对 armTransform.m、ok_example.m 与 robotArm.m 做代码分析，把真正的运行错误和单纯的风格提示区分开。
+[P45][Normal] 四、实验结果与分析
+[T46] table rows=3 cols=4
+   | 输出量 || X || Y || Z
+   | FKcentre || -2.1492 || -1.3011 || 10.1483
+   | FKfinger || 1.9412 || -2.4913 || 9.4376
+[P47][Normal] 
+[P48][Normal] 实验三  操作臂雅可比
+[P49][Normal] 一、实验目的与要求
+[P50][List Bullet] 理解雅可比矩阵如何描述输入微小增量与输出增量之间的线性关系。
+[P51][List Bullet] 掌握用复步长微分法求数值雅可比的具体做法。
+[P52][List Bullet] 选取便于手工求导的向量函数，检验数值解与解析解是否一致。
+[P53][Normal] 二、实验原理
+[P54][Normal] 设有向量函数 f(x)，其雅可比矩阵的第 k 列由各输出分量对第 k 个输入变量的偏导数构成。复步长法的做法是给第 k 个输入加上一个极小的纯虚增量 ih，取函数值的虚部再除以 h，即可得到该列导数。与常规有限差分需要两个相近函数值相减不同，这种做法避免了相减造成的抵消，舍入误差明显减小。程序中取 h=n·eps，并逐列组装雅可比矩阵。
+[P55][Normal] J(:,k) = imag(f(x + i·h·ek)) / h
+[P56][Normal] 三、仿真实验步骤
+[P57][Normal] 1. 打开 Complex step Jacobian 文件夹，执行 P1_Example_ok。
+[P58][Normal] 2. 设定 f(x)=[x1·x2², x1·x3², x1²]ᵀ，取 x=[1,2,3] 作为计算点。
+[P59][Normal] 3. 用 jacobiancsd 求出函数值 z 及 3×3 的雅可比矩阵 J。
+[P60][Normal] 4. 把数值结果与手工求导得到的表达式逐项比较。
+[P61][Normal] 四、实验结果与分析
+[T62] table rows=4 cols=4
+   | 元素位置 || 第 1 列 || 第 2 列 || 第 3 列
+   | J 第 1 行 || 4 || 4 || 0
+   | J 第 2 行 || 9 || 0 || 6
+   | J 第 3 行 || 2 || 0 || 0
+[P63][Normal] 
+[P64][Normal] 计算得到 z=[4,9,1]ᵀ，数值雅可比与解析导数逐元素一致，示例程序运行正常。Code Analyzer 提示把虚数单位写作 1i，以免 i 被同名变量覆盖；本函数作用域内并未重新定义 i，所以本次结果不受影响，不过从代码稳健性考虑仍宜按提示修改。
+[P65][Normal] 实验四  轨迹生成
+[P66][Normal] 一、实验目的与要求
+[P67][List Bullet] 把图像轮廓转换为机器人可执行的空间绘图轨迹，并设定抬笔与落笔高度。
+[P68][List Bullet] 建立 SCARA 机器人正逆运动学与雅可比模型，检查工作空间范围和奇异位形。
+[P69][List Bullet] 编写分段直线路径与五次多项式关节轨迹，在二维绘图和 VRML 模型中检验运动过程。
+[P70][Normal] 二、实验原理
+[P71][Normal] 图像轨迹生成部分：程序先由彩色图像得到灰度图，用 Canny 算子检测轮廓，再做骨架化与边界跟踪，将每条边界整理成三维点列。点列按比例缩放并平移中心后与机器人工作坐标对齐；当相邻两点间距大于设定阈值时，把该点 Z 值取为抬笔高度，否则保持落笔绘图高度，最后补上姿态角，输出六列 CSV 数据。
+[P72][Normal] SCARA 轨迹规划部分：平面内两个转动关节的逆解由几何关系求得，竖直方向的移动量则根据目标 Z 坐标确定。Jacobian 函数给出关节速度与末端速度之间的映射，并用位置子矩阵的行列式判断是否接近奇异。Path_PLaning 把一次作业拆成抬升、平移、下降和末端旋转四段；Trajectory_PLaning 使用五次多项式，在起止位置、速度、加速度均满足边界条件的前提下生成平滑的关节运动曲线。
+[P73][Normal] 三、仿真实验步骤
+[P74][Normal] 1. 在 P1_Robot arm Portrait Drawing 文件夹内运行 ok_calculateFinalUpload，选择随程序附带的 oie_transparent.png 作为输入；由于需要反复复测，本次在副本中把弹出的文件选择对话框改成该固定样例，核心算法没有改动。
+[P75][Normal] 2. 按灰度化、Canny 边缘、骨架、边界、三维点列的顺序逐级查看中间结果，并核对输出的 test.csv。
+[P76][Normal] 3. 在 SCARA New 文件夹中依次测试 Forward_SCARA、Scara_Inverse、Jacobian、SCARA_plot、Path_PLaning 和 Path_PLaning2。
+[P77][Normal] 4. 取 OI=[1,0.5,0.05]ᵀ、OF=[1.08,0.55,0.02]ᵀ 做路径测试，确认起点与终点都位于工作空间内且不处于奇异位置。
+[P78][Normal] 5. 运行 ok_scara30、SCARA_VR_PLOT，并让 Trajectory_PLaning 只跑较短时段，检查 VRML 模型能否载入以及轨迹动画是否连贯。
+[P79][Normal] 6. 单独执行 Inv_SCARA，记录能够稳定复现的报错信息。
+[P80][Normal] 四、实验结果与分析
+[T81] table rows=5 cols=3
+   | 模块 || 状态 || 主要结果
+   | 图像绘图轨迹 || 通过 || 输出 3582 个六维路点，Z 值在 113.215～123.215 之间，其中 104 个为抬笔点
+   | SCARA 数学函数 || 部分通过 || 除 Inv_SCARA 外，正运动学、另一组逆解、雅可比和绘图函数均通过
+   | 分段路径规划 || 通过 || Path_PLaning 与 Path_PLaning2 均完成非奇异路径绘制
+   | 五次多项式与 VRML || 通过 || Trajectory_PLaning、SCARA_VR_PLOT 与 ok_scara30 均可正常运行
+[P82][Normal] 
+[P83][Normal] 
+[P84][Normal] 图 2  样例图像生成的绘图轨迹
+[P85][Normal] 
+[P86][Normal] 图 3  SCARA 分段路径规划效果
+--- inline shapes: 4
+page 7560310 10692130 899795 899795

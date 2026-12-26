@@ -1,0 +1,106 @@
+slides: 4 size: 14630400 x 8229600
+==================== SLIDE 1 ====================
+-- shape: AUTO_SHAPE (1) | name: decor | pos=(0,0) size=(137160,8229600)
+-- shape: TEXT_BOX (17) | name: header | pos=(548640,73152) size=(8229600,365760)
+   MATLAB  /  ECG · QRS DETECTION
+-- shape: TEXT_BOX (17) | name: header | pos=(10515600,73152) size=(3566160,365760)
+   华中农业大学
+-- shape: TEXT_BOX (17) | name: title | pos=(594360,475488) size=(13350240,566928)
+   综合大作业：连续 ECG 的 QRS/R 峰检测
+-- shape: AUTO_SHAPE (1) | name: decor | pos=(594360,1170432) size=(13350240,20116)
+-- shape: TEXT_BOX (17) | name: footer | pos=(594360,7772400) size=(11887200,256032)
+   MIT-BIH 综合大作业 · 任务 A
+-- shape: TEXT_BOX (17) | name: footer | pos=(13167360,7735824) size=(914400,320040)
+   01
+-- shape: TEXT_BOX (17) | name: cover | pos=(777240,2286000) size=(12801600,685800)
+   基于 MATLAB 与 MIT-BIH Raw
+-- shape: TEXT_BOX (17) | name: body | pos=(777240,3337560) size=(12710160,1371600)
+   设计一套不依赖固定采样率、可自适应阈值并能用专家标注定量评价的 QRS 检测算法
+-- shape: TEXT_BOX (17) | name: decor | pos=(777240,4919980) size=(12618720,384175)
+   提交：MATLAB 源代码 · 结果报告（测试集每条记录的核心指标）
+==================== SLIDE 2 ====================
+-- shape: AUTO_SHAPE (1) | name: decor | pos=(0,0) size=(137160,8229600)
+-- shape: TEXT_BOX (17) | name: header | pos=(548640,73152) size=(8229600,365760)
+   MATLAB  /  ECG · QRS DETECTION
+-- shape: TEXT_BOX (17) | name: header | pos=(10515600,73152) size=(3566160,365760)
+   华中农业大学
+-- shape: TEXT_BOX (17) | name: title | pos=(594360,475488) size=(13350240,566928)
+   数据说明：MIT-BIH Raw 与专家标注
+-- shape: AUTO_SHAPE (1) | name: decor | pos=(594360,1170432) size=(13350240,20116)
+-- shape: TEXT_BOX (17) | name: footer | pos=(594360,7772400) size=(11887200,256032)
+   MIT-BIH 综合大作业 · 任务 A
+-- shape: TEXT_BOX (17) | name: footer | pos=(13167360,7735824) size=(914400,320040)
+   02
+-- shape: TEXT_BOX (17) | name: body | pos=(640080,1417320) size=(4480560,480695)
+   数据集
+-- shape: TEXT_BOX (17) | name: body | pos=(640080,1938655) size=(5377815,448310)
+   • 17 条完整记录，采样率 360 Hz
+-- shape: TEXT_BOX (17) | name: body | pos=(640080,2633472) size=(4937760,731520)
+   • 每条通常含两个 ECG 通道
+-- shape: TEXT_BOX (17) | name: body | pos=(640080,3328416) size=(4937760,868680)
+   • dat：连续信号；hea：导联与增益
+-- shape: TEXT_BOX (17) | name: body | pos=(640080,4151376) size=(4937760,731520)
+   • atr：专家心拍位置与类型
+-- shape: TEXT_BOX (17) | name: body | pos=(640080,5012690) size=(4937760,897255)
+   •开发数据集：101 106 108 109 112 114 115 116 
+-- shape: TEXT_BOX (17) | name: body | pos=(640080,6039739) size=(4937760,897255)
+   •测试集：100 103 105 111 113 117
+-- shape: PICTURE (13) | name: Picture 16 | pos=(6326505,1797685) size=(7618095,4740275)
+   [PICTURE] content_type=image/png size=(1800, 1120)
+-- shape: TEXT_BOX (17) | name: caption | pos=(6736715,6695440) size=(5988685,306070)
+   Record 100 · MLII · 橙点为 atr 专家心拍标注
+==================== SLIDE 3 ====================
+-- shape: AUTO_SHAPE (1) | name: decor | pos=(0,0) size=(137160,8229600)
+-- shape: TEXT_BOX (17) | name: header | pos=(548640,73152) size=(8229600,365760)
+   MATLAB  /  ECG · QRS DETECTION
+-- shape: TEXT_BOX (17) | name: header | pos=(10515600,73152) size=(3566160,365760)
+   华中农业大学
+-- shape: TEXT_BOX (17) | name: title | pos=(594360,475488) size=(13350240,566928)
+   题目描述：设计自适应 QRS 检测算法
+-- shape: AUTO_SHAPE (1) | name: decor | pos=(594360,1170432) size=(13350240,20116)
+-- shape: TEXT_BOX (17) | name: footer | pos=(594360,7772400) size=(11887200,256032)
+   MIT-BIH 综合大作业 · 任务 A
+-- shape: TEXT_BOX (17) | name: footer | pos=(13167360,7735824) size=(914400,320040)
+   03
+-- shape: TEXT_BOX (17) | name: body | pos=(640080,1371600) size=(13167360,897255)
+   输入：连续单通道 ECG、采样率 Fs、算法参数；
+   输出：按时间升序排列的 R 峰位置。
+-- shape: TEXT_BOX (17) | name: body | pos=(594360,2834513) size=(12984480,1795145)
+   要求：
+   不得直接调用现成 QRS 检测器；
+   所有时间单位用秒；
+==================== SLIDE 4 ====================
+-- shape: AUTO_SHAPE (1) | name: decor | pos=(0,0) size=(137160,8229600)
+-- shape: TEXT_BOX (17) | name: header | pos=(548640,73152) size=(8229600,365760)
+   MATLAB  /  ECG · QRS DETECTION
+-- shape: TEXT_BOX (17) | name: header | pos=(10515600,73152) size=(3566160,365760)
+   华中农业大学
+-- shape: TEXT_BOX (17) | name: title | pos=(594360,475488) size=(13350240,566928)
+   接口、匹配规则与评价指标
+-- shape: AUTO_SHAPE (1) | name: decor | pos=(594360,1170432) size=(13350240,20116)
+-- shape: TEXT_BOX (17) | name: footer | pos=(594360,7772400) size=(11887200,256032)
+   MIT-BIH 综合大作业 · 任务 A
+-- shape: TEXT_BOX (17) | name: footer | pos=(13167360,7735824) size=(914400,320040)
+   04
+-- shape: AUTO_SHAPE (1) | name: body | pos=(640080,1353185) size=(6537960,2406650)
+-- shape: TEXT_BOX (17) | name: body | pos=(868680,1554480) size=(6080760,1554480)
+   function [rLocs,debug] = ...
+       qrsDetect(ecg,Fs,params)
+   rLocs：R 峰样本位置
+   debug：滤波、积分、候选峰和阈值
+-- shape: TEXT_BOX (17) | name: body | pos=(7543800,1371600) size=(6126480,411480)
+   一对一匹配
+-- shape: TEXT_BOX (17) | name: body | pos=(7543800,1901952) size=(5852160,502920)
+   • 容差：±150 ms
+-- shape: TEXT_BOX (17) | name: body | pos=(7543800,2487168) size=(5943600,594360)
+   • 一个检测点只匹配一个参考点
+-- shape: TEXT_BOX (17) | name: body | pos=(7543800,3127248) size=(5943600,594360)
+   • 容差内选择时间误差最小配对
+-- shape: TEXT_BOX (17) | name: body | pos=(777240,3922472) size=(3657600,411480)
+   核心指标
+-- shape: TEXT_BOX (17) | name: body | pos=(777240,4462908) size=(5852160,1319785)
+   Se = TP / (TP + FN)
+   PPV = TP / (TP + FP) 
+   DER = (FP + FN) / Nref
+-- shape: TEXT_BOX (17) | name: body | pos=(502920,6627368) size=(13167360,530352)
+   性能参考：基本 Se/PPV≥95% · 良好≥98% · 优秀约99%且 DER≤1%

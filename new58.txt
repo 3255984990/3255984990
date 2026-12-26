@@ -1,0 +1,132 @@
+﻿[P0][Normal] 
+[P1][Normal] 机器人实验课程 MATLAB 仿真实验报告
+[P2][Normal] 第二部分（实验五～实验八）
+[P3][Normal] 课程名称：机器人学建模控制与视觉
+[P4][Normal] 姓        名：______林志_______
+[P5][Normal] 学        号：___2023307220813___
+[P6][Normal] 专业班级：_____机器人2302____
+[P7][Normal] 任课教师：______刘世伟_______
+[P8][Normal] 学年学期：2026-27 学年第一学期
+[P9][Normal] 
+[P10][Normal] 实验五  轨迹控制
+[P11][Normal] 一、实验目的与要求
+[P12][List Bullet] 理解栅格环境下的马尔可夫决策过程与价值迭代方法，比较确定性模型和随机运动模型所得策略的差别。
+[P13][List Bullet] 掌握直接配点法轨迹优化的建模流程，包括状态方程、边界条件、代价函数与离散网格的设定。
+[P14][List Bullet] 检验小车与倒立摆轨迹优化示例在 MATLAB R2024a 下能否运行，并核查工程文件是否齐全。
+[P15][Normal] 二、实验原理
+[P16][Normal] 栅格世界以机器人所处的格子作为状态，以八个方向的移动和原地停留作为可选动作。程序为目标格赋予正奖励，对普通可行区域给出小幅惩罚，对障碍给出大幅惩罚，并借助折扣因子迭代更新每个状态的价值。确定性模型按命令动作直接确定后继状态；随机模型还要计入动作向左右偏转的概率，因此求出的最优策略倾向于绕开狭窄通道。
+[P17][Normal] OptimTraj 把连续的轨迹优化问题离散为有限维非线性规划：先按规定格式把动力学方程、状态与控制量的边界、初末状态和运行代价写入 problem 结构，再用梯形配点等方法生成约束，交由优化器求解。小车示例的目标是在行进中尽量避开代价较高的地形，倒立摆示例则追求以较小的控制力完成摆起动作。
+[P18][Normal] 三、仿真实验步骤
+[P19][Normal] 1. 打开 P1_MDP robot grid-world 文件夹，在命令行执行 MDPgridworldExample，等待价值函数迭代满 200 次。
+[P20][Normal] 2. 对照确定性模型与随机模型的各状态价值及策略箭头，重点观察随机模型如何回避狭窄通道。
+[P21][Normal] 3. 进入 P2_OptimTraj -- Trajectory Optimization Library 下的 demo/ok_toyCar 文件夹，先把库根目录添加到搜索路径，再运行 ok_MAIN。
+[P22][Normal] 4. 切换到 demo/ok_cartPole 文件夹执行 MAIN_minForce，查看优化结果、状态曲线以及摆杆的运动轨迹。
+[P23][Normal] 5. 对本实验的各个候选入口运行 MATLAB Code Analyzer，同时确认 P2_Trajectory Planning for Robot Manipulators 中是否存在可直接运行的原始模型。
+[P24][Normal] 四、实验结果与分析
+[T25] table rows=5 cols=3
+   | 测试项 || 运行状态 || 主要结果
+   | MDP 栅格世界 || 通过 || 价值迭代满 200 次，输出世界、奖励、价值函数以及两套策略图
+   | OptimTraj 小车 || 通过 || 梯形配点共 15 个网格点，解得的终止时间为 4.126974 s
+   | 倒立摆最小力 || 通过 || MAIN_minForce 求解成功，输出状态、控制量与轨迹图
+   | 操作臂轨迹规划 || 未运行 || 该文件夹中只有 work 与 slprj 缓存，未找到 .slx 或 .m 源模型
+[P26][Normal] 
+[P27][Normal] 
+[P28][Normal] 图 1  MDPgridworldExample 输出的栅格世界与价值迭代结果
+[P29][Normal] 
+[P30][Normal] 图 2  ok_MAIN 求得的 OptimTraj 小车优化轨迹
+[P31][Normal] 
+[P32][Normal] 图 3  MAIN_minForce 给出的倒立摆状态、控制量与能量曲线
+[P33][Normal] 实验六  视觉图像处理
+[P34][Normal] 一、实验目的与要求
+[P35][List Bullet] 利用归一化互相关在两幅图像间建立特征对应，并观察不同匹配约束对结果的影响。
+[P36][List Bullet] 掌握阈值分割、连通域标记与区域测量的做法，以及距离正则化水平集分割的基本流程。
+[P37][List Bullet] 认清视频逐帧读取、通道均值统计、背景更新与帧差二值化这一处理链条。
+[P38][Normal] 二、实验原理
+[P39][Normal] 互相关匹配先在参考图像上截取局部特征块，再在另一幅图像的给定搜索范围内寻找响应峰值，峰值位置即为对应点；反向一致性检查用来筛除不可靠的匹配对，得到的匹配向量还可用于估计两幅图像间的投影变换或光流。
+[P40][Normal] 阈值分割将灰度图像变成二值图，经孔洞填充和连通域标记分离出单个目标，再由 regionprops 统计面积、周长、质心与等效直径。DRLSE 借助距离正则项保持水平集函数演化过程的数值稳定，同时依靠边缘指示函数把零水平集逐步推到目标边界附近。视频示例对每一帧分别统计灰度均值和 RGB 均值，并用自适应背景与当前帧相减来提取运动区域。
+[P41][Normal] 三、仿真实验步骤
+[P42][Normal] 1. 在 P1_Image correspondences using cross-correlation 文件夹运行 ok_correspDemo，依次查看默认匹配、水平方向搜索、反向一致性检查、容差试验和旋转序列跟踪的现象。
+[P43][Normal] 2. 在 P2_Image Segmentation 文件夹运行 ok_BlobsDemo；批量复测时只跳过 workspace 命令和弹窗，分割与测量部分保持原样。
+[P44][Normal] 3. 进入 DRLSE_v0 文件夹，分别运行 ok_demo_1 与 ok_demo_2，观察初始轮廓、迭代演化以及最终的零水平集。
+[P45][Normal] 4. 在 P4_Video Processing Tutorial 文件夹运行 ok_ExtractMovieFrames，核对输入视频、帧数、均值曲线与背景差分输出。
+[P46][Normal] 5. 运行 Code Analyzer，记录旧版图像、视频接口在 R2024a 中给出的弃用提示。
+[P47][Normal] 四、实验结果与分析
+[T48] table rows=5 cols=3
+   | 功能模块 || 运行状态 || 主要结果
+   | 互相关匹配 || 通过 || 主脚本运行完成并输出 5 幅图；脚本退出后对象已无可用特征，补充检查时提示 No valid features available
+   | Blob 分割 || 通过 || 在无桌面环境下复测，检出 10 个目标，分割与测量共耗时 6.373 s
+   | DRLSE 分割 || 通过 || gourd 与 twocells 两个示例均运行完毕，最终水平集取值范围分别为 [-1.878847, 2.117090] 与 [-2.196426, 2.546709]
+   | 视频处理 || 部分通过 || 目录中缺少 rhinos.avi，改用仅含 1 帧的 NewRhinos.avi 后处理流程可以走通，但无法复现教程中的多帧效果
+[P49][Normal] 
+[P50][Normal] 
+[P51][Normal] 图 4  ok_correspDemo 对迷宫图像做互相关特征匹配的结果
+[P52][Normal] 
+[P53][Normal] 图 5  ok_demo_1 在葫芦图像上收敛的零水平集
+[P54][Normal] 
+[P55][Normal] 图 6  ok_demo_2 在细胞图像上得到的零水平集
+[P56][Normal] 
+[P57][Normal] 图 7  ok_ExtractMovieFrames 单帧读取与背景差分的处理结果
+[P58][Normal] 实验七  视觉检测
+[P59][Normal] 一、实验目的与要求
+[P60][List Bullet] 掌握运动前景检测、人脸与目标特征检测，以及单目标、多目标跟踪的实现方法。
+[P61][List Bullet] 借助 SURF 特征、RANSAC 和圆霍夫变换实现目标定位与圆形目标检测。
+[P62][List Bullet] 通过二维绘图机器人检验符号逆解、轨迹点生成与动画绘制之间的配合。
+[P63][Normal] 二、实验原理
+[P64][Normal] 车辆检测先用高斯混合背景模型提取运动前景，再经过形态学开运算与连通域分析框出车辆。人脸跟踪由级联分类器确定初始人脸区域，然后利用最小特征值角点配合点跟踪器逐帧更新位置；RANSAC 版本则通过估计几何变换剔除误匹配点。彩球、细胞和多目标三个示例分别采用颜色分割、直方图跟踪和 Kalman 滤波。
+[P65][Normal] SURF 示例分别在目标图像和场景图像上提取局部特征，匹配描述子之后用仿射变换估计物体所在位置；圆霍夫算法沿梯度方向对可能的圆心与半径投票累加。绘图机器人由末端点坐标反解两连杆的关节角，再按圆形、方形、花形和螺旋形点列更新机械臂姿态与绘图轨迹。
+[P66][Normal] 三、仿真实验步骤
+[P67][Normal] 1. 打开 P1_Computer Vision Made Easy Webinar Code 文件夹，依次运行 ok_countingCars、ok_faceTrack、ok_faceTrackRANSAC 与 ok_features。
+[P68][Normal] 2. 在 Object Tracking 的 examples 与 exercises 文件夹中运行 ok_ballTracking、ok_kalmanMultiObject 和 ok_cellTracking；随后运行 ok_histTracking_ycbcr_fullTrack、ok_kalmanBallTracking 与 ok_greenBallTracking，并按提示在图像上框选初始目标后继续跟踪。
+[P69][Normal] 3. 进入圆霍夫文件夹运行 ok_Example，逐组查看四幅测试图的累加阵列、圆心与半径。
+[P70][Normal] 4. 在 P4_Drawing_robot 文件夹运行 ok_drawing_robot_2d_bonus，等四种图形及空中的转移轨迹全部画完；再运行 ok_drawing_robot_3d_bonus，在交互画布上按住鼠标拖出轨迹，松开即结束输入。
+[P71][Normal] 5. 用 Code Analyzer 检查，把真正的运行异常、需要人工交互的提示和接口弃用警告区分开。
+[P72][Normal] 四、实验结果与分析
+[T73] table rows=7 cols=3
+   | 测试项 || 运行状态 || 主要结果
+   | 车辆与人脸 || 通过 || 车辆计数、基于点跟踪的人脸跟踪和 RANSAC 人脸跟踪均顺利运行
+   | SURF 目标检测 || 通过 || 获得 99 对初始匹配、24 对可靠内点，场景中的目标书籍被准确定位
+   | 视频目标跟踪 || 通过 || 彩球跟踪、多目标 Kalman 跟踪和细胞跟踪均正常完成
+   | 圆霍夫检测 || 通过 || 最后一组测试图像中共检出 6 个圆
+   | 二维绘图机器人 || 通过 || 方形、圆形、螺旋和花形轨迹绘制完毕，机械臂回到初始位置
+   | 交互式示例 || 通过 || 直方图、Kalman 彩球、绿色球及三维绘图均已完成人工框选或绘制，结果有效
+[P74][Normal] 
+[P75][Normal] 
+[P76][Normal] 图 8  ok_features 结合 SURF 与 RANSAC 得到的目标定位结果
+[P77][Normal] 
+[P78][Normal] 图 9  ok_Example 中圆霍夫变换的圆心累加阵列
+[P79][Normal] 
+[P80][Normal] 图 10  ok_drawing_robot_2d_bonus 绘出的二维轨迹
+[P81][Normal] 
+[P82][Normal] 图 11  ok_histTracking_ycbcr_fullTrack 的 YCbCr 直方图跟踪与置信度
+[P83][Normal] 
+[P84][Normal] 图 12  ok_kalmanBallTracking 对彩球轨迹的 Kalman 跟踪
+[P85][Normal] 
+[P86][Normal] 图 13  ok_greenBallTracking 对绿色球的轨迹跟踪
+[P87][Normal] 
+[P88][Normal] 图 14  ok_drawing_robot_3d_bonus 的三维交互绘制结果
+[P89][Normal] 实验八  视觉导航
+[P90][Normal] 一、实验目的与要求
+[P91][List Bullet] 掌握移动机器人地图表示、路径规划、纯跟踪控制与差速运动学仿真的基本流程。
+[P92][List Bullet] 运行 Thymio 迷宫 Simulink 模型，理解随机游走、沿墙跟随和 Pledge 算法在模型中的组织方式。
+[P93][List Bullet] 检查旧版 GUIDE 自主导航界面及其辅助函数在 MATLAB R2024a 下的兼容性。
+[P94][Normal] 二、实验原理
+[P95][Normal] 差速导航示例先对占据栅格地图中的障碍做膨胀处理，再用概率路线图把随机采样得到的节点连接起来，并在图上搜索起点到终点的可行路径。Pure Pursuit 依据前视点算出线速度与角速度，差速运动学再把车体速度换成左右轮角速度，经离散积分不断更新机器人位姿。
+[P96][Normal] Thymio 迷宫模型由 setup 脚本读入迷宫图像和初始位置，设定机器人尺寸、传感器与速度参数后启动 Simulink 模型。随机游走按传感器读数决定何时转向，Pledge 算法一边维持全局朝向一边累计转角，从而摆脱局部障碍。autonavigator 通过 GUIDE 界面输入起点、目标点、速度与路径算法等参数，然后调用轨迹计算函数完成规划。
+[P97][Normal] 三、仿真实验步骤
+[P98][Normal] 1. 进入 mobileroboticssimulationtoolbox 根目录，运行 ok_startMobileRoboticsSimulationToolbox，将 ok_examples、src 和 doc 加入搜索路径。
+[P99][Normal] 2. 进入 ok_examples/ok_matlab 运行 ok_mrsDiffDriveNavigation，观察 PRM 规划出的路径以及机器人沿路径驶向目标的过程。
+[P100][Normal] 3. 进入 P2_The Pledge Algorithm - Thymio Robot Model on a Maze 文件夹运行 ok_setup，然后启动 Simulation_1_Random_Mouse 或让其自动运行。
+[P101][Normal] 4. 如果 Simulink 编译时报出路径超过 260 字符的错误，就把整个 P2 文件夹复制到更短的路径下再运行。
+[P102][Normal] 5. 进入 P3_Autonomous Navigation/autonavigator 文件夹运行 autonavigator，检查 GUIDE 界面的初始化情况和各参数默认值。
+[P103][Normal] 四、实验结果与分析
+[T104] table rows=5 cols=3
+   | 功能模块 || 运行状态 || 主要结果
+   | 差速 PRM 导航 || 通过 || 共规划出 7 个路径点，最终位姿为 [11.254849, 11.108813, 7.858478]，停在 [11, 11] 附近
+   | Thymio 随机游走 || 通过 || 在短路径副本上完成仿真，虽出现 Data Store 读写顺序与空视频文件警告，但没有致命异常
+   | 自主导航界面 || 通过 || autonavigator 的 GUIDE 界面成功创建，并返回有效图形句柄
+   | 其余导航入口 || 代码检查通过 || Code Analyzer 未在候选入口中发现语法错误；耗时较长的动画示例未逐个运行
+[P105][Normal] 
+[P106][Normal] 
+[P107][Normal] 图 15  ok_mrsDiffDriveNavigation 的概率路线图与差速机器人路径
+--- inline shapes: 16
+page 7560310 10692130 899795 899795
